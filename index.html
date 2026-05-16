@@ -3,26 +3,539 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Meu Primeiro Carro</title>
-
+  <title>Meu Primeiro Carro — Guia completo para iniciantes</title>
+  <meta name="description" content="Ferramentas e dicas para quem comprou o primeiro carro: manutenção, gastos, seguro e emergências.">
   <link rel="stylesheet" href="css/style.css">
 </head>
-
 <body>
 
-  <header>
-    <h1>Meu Primeiro Carro</h1>
+  <!-- ===== HEADER / NAVBAR ===== -->
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a href="#hero" class="logo" aria-label="Meu Primeiro Carro — Início">
+        <span class="logo__icon">🚗</span>
+        <span class="logo__text">Meu Primeiro Carro</span>
+      </a>
+
+      <button class="hamburger" id="hamburger" aria-label="Abrir menu" aria-expanded="false">
+        <span class="hamburger__line"></span>
+        <span class="hamburger__line"></span>
+        <span class="hamburger__line"></span>
+      </button>
+
+      <nav class="nav" id="nav" role="navigation" aria-label="Navegação principal">
+        <ul class="nav__list">
+          <li><a href="#hero" class="nav__link">Início</a></li>
+          <li><a href="#cadastro" class="nav__link">Cadastro</a></li>
+          <li><a href="#painel" class="nav__link">Painel</a></li>
+          <li><a href="#manutencao" class="nav__link">Manutenção</a></li>
+          <li><a href="#gastos" class="nav__link">Gastos</a></li>
+          <li><a href="#calculadora" class="nav__link">Calculadora</a></li>
+          <li><a href="#assistente" class="nav__link">Assistente</a></li>
+          <li><a href="#dicas" class="nav__link">Dicas</a></li>
+          <li><a href="#sos" class="nav__link">SOS</a></li>
+        </ul>
+      </nav>
+    </div>
   </header>
 
-  <main>
-    <section>
-      <h2>Bem-vindo</h2>
-      <p>Seu assistente para cuidados com o carro.</p>
-    </section>
-  </main>
+  <!-- ===== 1. HERO / PÁGINA INICIAL ===== -->
+  <section class="hero" id="hero">
+    <div class="container hero__inner">
+      <div class="hero__content reveal">
+        <h1 class="hero__title">
+          Seu <span class="gradient-text">primeiro carro</span> merece cuidados simples
+        </h1>
+        <p class="hero__subtitle">
+          Tire dúvidas sobre manutenção, combustível, gastos, seguro e emergências.
+          Tudo que você precisa para dirigir com confiança desde o primeiro dia.
+        </p>
+        <div class="hero__actions">
+          <a href="#cadastro" class="btn btn--primary">Cadastrar Meu Carro</a>
+          <a href="#dicas" class="btn btn--outline">Dicas para Iniciantes</a>
+        </div>
+      </div>
+      <div class="hero__image reveal">
+        <div class="hero__car-svg" aria-label="Ilustração de um carro">
+          <svg viewBox="0 0 400 280" xmlns="http://www.w3.org/2000/svg">
+            <rect width="400" height="280" fill="#1e293b" rx="20" />
+            <circle cx="110" cy="200" r="28" fill="#eab308" />
+            <circle cx="110" cy="200" r="16" fill="#0f172a" />
+            <circle cx="290" cy="200" r="28" fill="#eab308" />
+            <circle cx="290" cy="200" r="16" fill="#0f172a" />
+            <rect x="50" y="110" width="300" height="90" rx="28" fill="#3b82f6" />
+            <rect x="90" y="80" width="220" height="40" rx="12" fill="#2563eb" />
+            <rect x="140" y="70" width="120" height="10" rx="5" fill="#60a5fa" />
+            <rect x="175" y="130" width="50" height="18" rx="4" fill="#1e293b" />
+            <rect x="70" y="135" width="40" height="40" rx="6" fill="#1e293b" opacity="0.5" />
+            <rect x="290" y="135" width="40" height="40" rx="6" fill="#1e293b" opacity="0.5" />
+            <rect x="230" y="145" width="50" height="20" rx="4" fill="#0f172a" opacity="0.3" />
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 2. CADASTRO DO VEÍCULO ===== -->
+  <section class="section" id="cadastro">
+    <div class="container">
+      <div class="section__header reveal">
+        <span class="section__tag">Passo 1</span>
+        <h2 class="section__title">Cadastro do Veículo</h2>
+        <p class="section__desc">Registre seu carro para acompanhar tudo que precisa.</p>
+      </div>
+
+      <div class="form-card reveal">
+        <form id="formCadastro" class="form">
+          <div class="form__grid">
+            <div class="form__group">
+              <label for="cadModelo" class="form__label">Modelo do Carro</label>
+              <input type="text" id="cadModelo" class="form__input" placeholder="Ex: Volkswagen Gol" required>
+            </div>
+            <div class="form__group">
+              <label for="cadAno" class="form__label">Ano</label>
+              <input type="text" id="cadAno" class="form__input" placeholder="Ex: 2019" required>
+            </div>
+            <div class="form__group">
+              <label for="cadPlaca" class="form__label">Placa</label>
+              <input type="text" id="cadPlaca" class="form__input" placeholder="Ex: ABC-1234">
+            </div>
+            <div class="form__group">
+              <label for="cadCombustivel" class="form__label">Tipo de Combustível</label>
+              <select id="cadCombustivel" class="form__select">
+                <option value="">Selecione...</option>
+                <option value="Gasolina">Gasolina</option>
+                <option value="Etanol">Etanol</option>
+                <option value="Flex">Flex</option>
+                <option value="Diesel">Diesel</option>
+              </select>
+            </div>
+            <div class="form__group">
+              <label for="cadCor" class="form__label">Cor</label>
+              <input type="text" id="cadCor" class="form__input" placeholder="Ex: Prata">
+            </div>
+            <div class="form__group">
+              <label for="cadKm" class="form__label">Quilometragem Atual</label>
+              <input type="number" id="cadKm" class="form__input" placeholder="Ex: 50000">
+            </div>
+          </div>
+          <button type="submit" class="btn btn--primary form__btn">Salvar Cadastro</button>
+        </form>
+        <div id="cadastroInfo" class="info-box" hidden>
+          <p><strong>🚗 Veículo cadastrado com sucesso!</strong></p>
+          <p id="cadastroResumo"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 3. PAINEL DO CARRO ===== -->
+  <section class="section section--alt" id="painel">
+    <div class="container">
+      <div class="section__header reveal">
+        <span class="section__tag">Painel</span>
+        <h2 class="section__title">Painel do Carro</h2>
+        <p class="section__desc">Resumo do seu veículo e luzes de alerta que você precisa conhecer.</p>
+      </div>
+
+      <div class="dashboard reveal">
+        <div class="dashboard__info" id="dashboardInfo">
+          <p class="dashboard__empty">Nenhum veículo cadastrado ainda. <a href="#cadastro">Cadastre aqui.</a></p>
+          <div id="dashboardContent" hidden>
+            <div class="dashboard__card">
+              <span class="dashboard__label">Modelo</span>
+              <span class="dashboard__value" id="dashModelo">—</span>
+            </div>
+            <div class="dashboard__card">
+              <span class="dashboard__label">Ano</span>
+              <span class="dashboard__value" id="dashAno">—</span>
+            </div>
+            <div class="dashboard__card">
+              <span class="dashboard__label">Combustível</span>
+              <span class="dashboard__value" id="dashComb">—</span>
+            </div>
+            <div class="dashboard__card">
+              <span class="dashboard__label">KM</span>
+              <span class="dashboard__value" id="dashKm">—</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="dashboard__lights">
+          <h3 class="dashboard__subtitle">🔴 Luzes do Painel</h3>
+          <div class="lights-grid">
+            <div class="light-item" data-light="oleo">
+              <span class="light-icon light-icon--red">●</span>
+              <span class="light-name">Óleo</span>
+              <span class="light-desc">Pressão do óleo baixa</span>
+            </div>
+            <div class="light-item" data-light="bateria">
+              <span class="light-icon light-icon--red">●</span>
+              <span class="light-name">Bateria</span>
+              <span class="light-desc">Sistema de carga</span>
+            </div>
+            <div class="light-item" data-light="motor">
+              <span class="light-icon light-icon--yellow">●</span>
+              <span class="light-name">Motor</span>
+              <span class="light-desc">Injeção eletrônica</span>
+            </div>
+            <div class="light-item" data-light="freio">
+              <span class="light-icon light-icon--red">●</span>
+              <span class="light-name">Freio</span>
+              <span class="light-desc">Freio de estacionamento</span>
+            </div>
+            <div class="light-item" data-light="airbag">
+              <span class="light-icon light-icon--yellow">●</span>
+              <span class="light-name">Airbag</span>
+              <span class="light-desc">Sistema de airbag</span>
+            </div>
+            <div class="light-item" data-light="abs">
+              <span class="light-icon light-icon--yellow">●</span>
+              <span class="light-name">ABS</span>
+              <span class="light-desc">Frenagem ABS</span>
+            </div>
+            <div class="light-item" data-light="temp">
+              <span class="light-icon light-icon--red">●</span>
+              <span class="light-name">Temperatura</span>
+              <span class="light-desc">Motor superaquecendo</span>
+            </div>
+            <div class="light-item" data-light="combustivel">
+              <span class="light-icon light-icon--yellow">●</span>
+              <span class="light-name">Combustível</span>
+              <span class="light-desc">Reserva</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 4. CONTROLE DE MANUTENÇÃO ===== -->
+  <section class="section" id="manutencao">
+    <div class="container">
+      <div class="section__header reveal">
+        <span class="section__tag">Manutenção</span>
+        <h2 class="section__title">Controle de Manutenção</h2>
+        <p class="section__desc">Registre trocas de óleo, revisões e outros serviços.</p>
+      </div>
+
+      <div class="form-card reveal">
+        <form id="formManutencao" class="form form--inline">
+          <div class="form__grid form__grid--3">
+            <div class="form__group">
+              <label for="manServico" class="form__label">Serviço Realizado</label>
+              <input type="text" id="manServico" class="form__input" placeholder="Ex: Troca de óleo" required>
+            </div>
+            <div class="form__group">
+              <label for="manKm" class="form__label">KM na data</label>
+              <input type="number" id="manKm" class="form__input" placeholder="Ex: 45000" required>
+            </div>
+            <div class="form__group">
+              <label for="manData" class="form__label">Data</label>
+              <input type="date" id="manData" class="form__input">
+            </div>
+          </div>
+          <div class="form__group form__group--offset">
+            <label for="manObs" class="form__label">Observações</label>
+            <textarea id="manObs" class="form__textarea" placeholder="Anotações sobre o serviço..." rows="2"></textarea>
+          </div>
+          <button type="submit" class="btn btn--primary form__btn">Registrar Serviço</button>
+        </form>
+      </div>
+
+      <div class="records-list reveal" id="manutencaoList">
+        <h3 class="records-list__title">Histórico de Manutenção</h3>
+        <p class="records-list__empty">Nenhum registro ainda.</p>
+        <div id="manutencaoItems"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 5. CONTROLE DE GASTOS ===== -->
+  <section class="section section--alt" id="gastos">
+    <div class="container">
+      <div class="section__header reveal">
+        <span class="section__tag">Gastos</span>
+        <h2 class="section__title">Controle de Gastos</h2>
+        <p class="section__desc">Registre abastecimentos, pedágios, estacionamento e outros custos.</p>
+      </div>
+
+      <div class="form-card reveal">
+        <form id="formGasto" class="form form--inline">
+          <div class="form__grid form__grid--3">
+            <div class="form__group">
+              <label for="gastoTipo" class="form__label">Tipo</label>
+              <select id="gastoTipo" class="form__select" required>
+                <option value="">Selecione...</option>
+                <option value="Combustível">Combustível</option>
+                <option value="Pedágio">Pedágio</option>
+                <option value="Estacionamento">Estacionamento</option>
+                <option value="Manutenção">Manutenção</option>
+                <option value="Seguro">Seguro</option>
+                <option value="Multa">Multa</option>
+                <option value="Outro">Outro</option>
+              </select>
+            </div>
+            <div class="form__group">
+              <label for="gastoValor" class="form__label">Valor (R$)</label>
+              <input type="number" id="gastoValor" class="form__input" placeholder="Ex: 150,00" step="0.01" required>
+            </div>
+            <div class="form__group">
+              <label for="gastoData" class="form__label">Data</label>
+              <input type="date" id="gastoData" class="form__input">
+            </div>
+          </div>
+          <div class="form__group form__group--offset">
+            <label for="gastoDesc" class="form__label">Descrição</label>
+            <input type="text" id="gastoDesc" class="form__input" placeholder="Ex: Abastecimento posto Shell">
+          </div>
+          <button type="submit" class="btn btn--primary form__btn">Adicionar Gasto</button>
+        </form>
+      </div>
+
+      <div class="records-list reveal" id="gastosList">
+        <h3 class="records-list__title">Histórico de Gastos</h3>
+        <div class="gastos-resumo">
+          <div class="gasto-resumo-card">
+            <span class="gasto-resumo-label">Total Geral</span>
+            <span class="gasto-resumo-value" id="gastoTotal">R$ 0,00</span>
+          </div>
+        </div>
+        <p class="records-list__empty">Nenhum gasto registrado ainda.</p>
+        <div id="gastosItems"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 6. CALCULADORA ÁLCOOL x GASOLINA ===== -->
+  <section class="section" id="calculadora">
+    <div class="container">
+      <div class="section__header reveal">
+        <span class="section__tag">Calculadora</span>
+        <h2 class="section__title">Álcool x Gasolina</h2>
+        <p class="section__desc">Descubra qual combustível compensa mais no seu bolso.</p>
+      </div>
+
+      <div class="form-card reveal">
+        <div class="calc-intro">
+          <p>Regra prática: se o preço do <strong>etanol</strong> for igual ou menor que <strong>70%</strong> do preço da gasolina, o álcool compensa mais.</p>
+        </div>
+        <div class="form__grid form__grid--2">
+          <div class="form__group">
+            <label for="precoGasolina" class="form__label">Preço da Gasolina (R$)</label>
+            <input type="number" id="precoGasolina" class="form__input" placeholder="Ex: 6.50" step="0.01" min="0">
+          </div>
+          <div class="form__group">
+            <label for="precoAlcool" class="form__label">Preço do Etanol (R$)</label>
+            <input type="number" id="precoAlcool" class="form__input" placeholder="Ex: 4.20" step="0.01" min="0">
+          </div>
+        </div>
+        <button class="btn btn--primary form__btn" id="btnCalcular">Calcular</button>
+
+        <div id="calcResultado" class="calc-resultado" hidden>
+          <div class="calc-resultado__box">
+            <p class="calc-resultado__texto" id="calcTexto"></p>
+            <p class="calc-resultado__porcentagem" id="calcPorcentagem"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 7. ASSISTENTE DO MANUAL SIMULADA ===== -->
+  <section class="section section--alt" id="assistente">
+    <div class="container">
+      <div class="section__header reveal">
+        <span class="section__tag">Assistente</span>
+        <h2 class="section__title">Assistente do Manual</h2>
+        <p class="section__desc">Tire dúvidas rápidas sobre o seu carro. Pergunte sobre pneu, óleo, freio, bateria e mais.</p>
+      </div>
+
+      <div class="chat reveal">
+        <div class="chat__messages" id="chatMessages">
+          <div class="chat__message chat__message--bot">
+            <div class="chat__bubble chat__bubble--bot">
+              <p>Olá! Sou o assistente do manual. Pergunte sobre:</p>
+              <ul class="chat__hint">
+                <li>calibragem / pneu</li>
+                <li>óleo</li>
+                <li>freio</li>
+                <li>bateria</li>
+                <li>combustível</li>
+                <li>seguro</li>
+                <li>revisão</li>
+                <li>motor aquecendo</li>
+                <li>luz do painel</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="chat__input-area">
+          <input type="text" id="chatInput" class="form__input chat__input" placeholder="Digite sua dúvida...">
+          <button class="btn btn--primary chat__btn" id="chatBtn">Perguntar</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 8. DICAS PARA MOTORISTA INICIANTE ===== -->
+  <section class="section" id="dicas">
+    <div class="container">
+      <div class="section__header reveal">
+        <span class="section__tag">Dicas</span>
+        <h2 class="section__title">Dicas para Motorista Iniciante</h2>
+        <p class="section__desc">O essencial para quem está começando a dirigir com segurança e economia.</p>
+      </div>
+
+      <div class="cards-grid">
+        <article class="card reveal">
+          <div class="card__icon-wrapper">🛣️</div>
+          <h3 class="card__title">Direção Defensiva</h3>
+          <p class="card__text">Mantenha distância segura, respeite os limites de velocidade e nunca use o celular ao volante.</p>
+        </article>
+        <article class="card reveal">
+          <div class="card__icon-wrapper">⛽</div>
+          <h3 class="card__title">Economia de Combustível</h3>
+          <p class="card__text">Evite acelerações bruscas, mantenha os pneus calibrados e faça as revisões em dia.</p>
+        </article>
+        <article class="card reveal">
+          <div class="card__icon-wrapper">🛡️</div>
+          <h3 class="card__title">Seguro Obrigatório</h3>
+          <p class="card__text">O DPVAT cobre acidentes pessoais. Contrate um seguro adicional para proteger seu patrimônio.</p>
+        </article>
+        <article class="card reveal">
+          <div class="card__icon-wrapper">🔧</div>
+          <h3 class="card__title">Checklist Semanal</h3>
+          <p class="card__text">Verifique óleo, água, pneus, luzes e freios toda semana. Isso evita surpresas e gastos extras.</p>
+        </article>
+        <article class="card reveal">
+          <div class="card__icon-wrapper">📄</div>
+          <h3 class="card__title">Documentos em Dia</h3>
+          <p class="card__text">Tenha sempre CNH, CRLV e comprovante de seguro no carro. Renove o licenciamento anualmente.</p>
+        </article>
+        <article class="card reveal">
+          <div class="card__icon-wrapper">🚦</div>
+          <h3 class="card__title">Primeiras Viagens</h3>
+          <p class="card__text">Planeje a rota, evite horários de pico e comece por trajetos curtos para ganhar confiança.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 9. SOS / EMERGÊNCIA ===== -->
+  <section class="section section--alt" id="sos">
+    <div class="container">
+      <div class="section__header reveal">
+        <span class="section__tag">Emergência</span>
+        <h2 class="section__title">SOS — Emergência na Estrada</h2>
+        <p class="section__desc">O que fazer em situações de emergência com seu carro.</p>
+      </div>
+
+      <div class="sos-grid reveal">
+        <div class="sos-card sos-card--danger">
+          <div class="sos-card__icon">🆘</div>
+          <h3 class="sos-card__title">Pneu Furado</h3>
+          <ol class="sos-card__list">
+            <li>Estacione em local seguro, pise no freio devagar.</li>
+            <li>Ligue o pisca-alerta.</li>
+            <li>Use o triângulo de sinalização a 30m do carro.</li>
+            <li>Troque o pneu seguindo o manual do veículo.</li>
+          </ol>
+        </div>
+        <div class="sos-card sos-card--danger">
+          <div class="sos-card__icon">🌡️</div>
+          <h3 class="sos-card__title">Motor Superaquecendo</h3>
+          <ol class="sos-card__list">
+            <li>Pare o carro assim que possível em local seguro.</li>
+            <li>Não abra o radiador quente — risco de queimadura.</li>
+            <li>Aguarde o motor esfriar (30 min).</li>
+            <li>Verifique o nível da água no reservatório.</li>
+          </ol>
+        </div>
+        <div class="sos-card sos-card--danger">
+          <div class="sos-card__icon">🔋</div>
+          <h3 class="sos-card__title">Bateria Descarregada</h3>
+          <ol class="sos-card__list">
+            <li>Tente ligar com cabos "chupeta" de outro carro.</li>
+            <li>Conecte o cabo vermelho (+) primeiro, depois o preto (-).</li>
+            <li>Ligue o carro doador, depois o seu.</li>
+            <li>Se não funcionar, chame um guincho ou serviço 24h.</li>
+          </ol>
+        </div>
+        <div class="sos-card sos-card--danger">
+          <div class="sos-card__icon">⚠️</div>
+          <h3 class="sos-card__title">Luz do Painel Acesa</h3>
+          <ol class="sos-card__list">
+            <li>Verifique o manual do proprietário para identificar o símbolo.</li>
+            <li>Luz vermelha = pare imediatamente.</li>
+            <li>Luz amarela/laranja = agende uma revisão.</li>
+            <li>Não ignore luzes acesas — podem indicar problemas graves.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="sos-contacts reveal">
+        <h3>📞 Telefones Úteis</h3>
+        <div class="sos-contacts__grid">
+          <div class="sos-contact"><strong>190</strong> — Polícia Militar</div>
+          <div class="sos-contact"><strong>193</strong> — Corpo de Bombeiros</div>
+          <div class="sos-contact"><strong>192</strong> — SAMU (emergência médica)</div>
+          <div class="sos-contact"><strong>198</strong> — Polícia Rodoviária Estadual</div>
+          <div class="sos-contact"><strong>191</strong> — Polícia Rodoviária Federal</div>
+          <div class="sos-contact"><strong>Seu Seguro</strong> — Consulte o número da central 24h</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <a href="#hero" class="logo">
+          <span class="logo__icon">🚗</span>
+          <span class="logo__text">Meu Primeiro Carro</span>
+        </a>
+        <p class="footer__desc">
+          Seu guia completo para comprar, manter e aproveitar o primeiro carro com confiança e economia.
+        </p>
+      </div>
+
+      <div class="footer__links">
+        <h4 class="footer__heading">Seções</h4>
+        <ul>
+          <li><a href="#hero">Início</a></li>
+          <li><a href="#cadastro">Cadastro</a></li>
+          <li><a href="#painel">Painel</a></li>
+          <li><a href="#manutencao">Manutenção</a></li>
+          <li><a href="#gastos">Gastos</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__links">
+        <h4 class="footer__heading">Ferramentas</h4>
+        <ul>
+          <li><a href="#calculadora">Calculadora</a></li>
+          <li><a href="#assistente">Assistente</a></li>
+          <li><a href="#dicas">Dicas</a></li>
+          <li><a href="#sos">SOS</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__social">
+        <h4 class="footer__heading">Redes</h4>
+        <p class="footer__social-text">Siga-nos nas redes sociais para mais dicas.</p>
+      </div>
+
+      <div class="footer__bottom">
+        <p>&copy; 2026 Meu Primeiro Carro. Todos os direitos reservados.</p>
+        <p>Projeto acadêmico — Renato Sontachi</p>
+      </div>
+    </div>
+  </footer>
+
+  <a href="#hero" class="back-to-top" id="backToTop" aria-label="Voltar ao topo" title="Voltar ao topo">&uarr;</a>
 
   <script src="js/script.js"></script>
-
 </body>
 </html>
-<h1>Teste Git</h1>
